@@ -25,8 +25,8 @@ public:
 	void Print();
 	int GetCount();
 	void AddByPosition(T data,int position);
-	void DeleteByPosition(T data,int position);
-	void Search(T element);
+	void DeleteByPosition(int position);
+	int Search(T element);
 };
 
 template <class T>
@@ -48,11 +48,11 @@ int List<T>::GetCount()
 template<class T>
 void List<T>::AddByPosition(T data,int position)
 {
-	/*if (position < 0 || position > count)
+	if (position < 0 || position > Count)
 	{
 		cout << "Incorrect position" << endl;
 		return;
-	}*/
+	}
 	Element<T>* temp = new Element<T>;
 	temp->data = data;
 	
@@ -61,17 +61,67 @@ void List<T>::AddByPosition(T data,int position)
 		temp->Next = Head;
 		Head = temp;
 	}
-
+	else if (position == Count)
+	{
+		Tail->Next = temp;
+		temp->Next = NULL;
+		Tail = temp;
+	}
+	else
+	{
+		Element<T>* current = Head;
+		for (int i = 0; i < position - 1; i++)
+		{
+			current = current->Next;
+		}
+		temp->Next = current->Next;
+		current->Next = temp;
+	}
+	Count++;
 }
 template<class T>
-void List<T>::DeleteByPosition(T data,int position)
+void List<T>::DeleteByPosition(int position)
 {
+	if (position < 0 || position > Count)
+	{
+		cout << "Incorrect position" << endl;
+		return;
+	}
 
+	Element<T>* temp = NULL;
+
+	if (position == 0)
+	{
+		Del();
+	}
+	else
+	{
+		Element<T>* current = Head;
+		for (int i = 0; i < position - 1; i++)
+		{
+			current = current->Next;
+		}
+		temp = current->Next;
+		current->Next = temp->Next;
+	}
+	delete temp;
+	Count--;
 }
 template<class T>
-void List<T>::Search(T element)
+int List<T>::Search(T element)
 {
-
+	Element<T>* current = Head;
+	int position = 0;
+	while (current != NULL)
+	{
+		if (current->data == element)
+		{
+			return position;
+		}
+		current = current->Next;
+		position++;
+	}
+	return -1;
 }
 template <class T>
 void List<T>::Add(T data)
@@ -89,6 +139,7 @@ void List<T>::Add(T data)
 	else {
 		Head = Tail = temp;
 	}
+	Count++;
 }
 template <class T>
 void List<T>::Del()
@@ -96,12 +147,14 @@ void List<T>::Del()
 	Element<T>* temp = Head;
 	Head = Head->Next;
 	delete temp;
+	Count--;
 }
 template <class T>
 void List<T>::DelAll()
 {
 	while (Head != 0)
 		Del();
+		Count--;
 }
 template <class T>
 void List<T>::Print()
@@ -114,31 +167,38 @@ void List<T>::Print()
 	}
 	cout << "\n\n";
 }
+template <class T>
+ostream& operator<<(ostream& os, List<T>& obj)
+{
+	obj.Print();
+	return os;
+}
 
-void main()
+int main()
 {
 	srand(unsigned(time(0)));
 	
 	List<int> lst;
 
-	//// Тестовая строка
-	//char s[] = "Hello, World !!!\n";
-	//// Выводим строку
-	//cout << s << "\n\n";
-	//// Определяем длину строки
-	//int len = strlen(s);
-	// Загоняем строку в список
 	for (int i = 0; i < 5; i++)
 		lst.Add(rand() % 10);
-	// Распечатываем содержимое списка
+	
 	lst.Print();
-	// Удаляем три элемента списка
 	lst.Del();
 	lst.Del();
 	lst.Del();
-	//Распечатываем содержимое списка
 	lst.Print();
 	lst.AddByPosition(9, 0);
+	lst.Print();
+	lst.AddByPosition(52, 2);
+	lst.Print();
+	cout << lst.GetCount() << endl;
+	cout << lst.Search(52) << endl;
+	lst.DeleteByPosition(1);
+	lst.Print();
+	lst.DeleteByPosition(2);
+	lst.Print();
+	lst.AddByPosition(1112, 1);
 	lst.Print();
 }
 
