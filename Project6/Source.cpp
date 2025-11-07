@@ -16,9 +16,9 @@ template <class T>
 class List
 {
 	// Адрес головного элемента списка
-	Element* Head;
+	Element<T>* Head;
 	// Адрес головного элемента списка
-	Element* Tail;
+	Element<T>* Tail;
 	// Количество элементов списка
 	int Count;
 
@@ -69,7 +69,7 @@ template <class T>
 void List<T>::Add(T data)
 {
 	// создание нового элемента
-	Element* temp = new Element;
+	Element<T>* temp = new Element<T>;
 
 	// заполнение данными
 	temp->data = data;
@@ -91,7 +91,7 @@ template <class T>
 void List<T>::Del()
 {
 	// запоминаем адрес головного элемента
-	Element* temp = Head;
+	Element<T>* temp = Head;
 	// перебрасываем голову на следующий элемент
 	Head = Head->Next;
 	// удаляем бывший головной элемент
@@ -109,7 +109,7 @@ template <class T>
 void List<T>::Print()
 {
 	// запоминаем адрес головного элемента
-	Element* temp = Head;
+	Element<T>* temp = Head;
 	// Пока еще есть элементы
 	while (temp != 0)
 	{
