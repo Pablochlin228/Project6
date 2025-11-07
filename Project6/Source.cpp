@@ -5,84 +5,87 @@ using namespace std;
 template <class T>
 struct Element
 {
-	// Данные
 	T data;
-	// Адрес следующего элемента списка
 	Element* Next;
 };
 
-// Односвязный список
 template <class T>
 class List
 {
-	// Адрес головного элемента списка
 	Element<T>* Head;
-	// Адрес головного элемента списка
 	Element<T>* Tail;
-	// Количество элементов списка
 	int Count;
 
 public:
-	// Конструктор
 	List();
-	// Деструктор
 	~List();
-
-	// Добавление элемента в список
-	// (Новый элемент становится последним)
 	void Add(T data);
-
-	// Удаление элемента списка
-	// (Удаляется головной элемент)
 	void Del();
-	// Удаление всего списка
 	void DelAll();
-
-	// Распечатка содержимого списка
-	// (Распечатка начинается с головного элемента)
 	void Print();
-
-	// Получение количества элементов, находящихся в списке
 	int GetCount();
+	void AddByPosition(T data,int position);
+	void DeleteByPosition(T data,int position);
+	void Search(T element);
 };
 
 template <class T>
 List<T>::List()
 {
-	// Изначально список пуст
 	Head = Tail = NULL;
 	Count = 0;
 }
 template <class T>
 List<T>::~List()
 {
-	// Вызов функции удаления
 	DelAll();
 }
 template <class T>
 int List<T>::GetCount()
 {
-	// Возвращаем количество элементов
 	return Count;
+}
+template<class T>
+void List<T>::AddByPosition(T data,int position)
+{
+	/*if (position < 0 || position > count)
+	{
+		cout << "Incorrect position" << endl;
+		return;
+	}*/
+	Element<T>* temp = new Element<T>;
+	temp->data = data;
+	
+	if (position == 0)
+	{
+		temp->Next = Head;
+		Head = temp;
+	}
+
+}
+template<class T>
+void List<T>::DeleteByPosition(T data,int position)
+{
+
+}
+template<class T>
+void List<T>::Search(T element)
+{
+
 }
 template <class T>
 void List<T>::Add(T data)
 {
-	// создание нового элемента
 	Element<T>* temp = new Element<T>;
 
-	// заполнение данными
 	temp->data = data;
-	// следующий элемент отсутствует
 	temp->Next = NULL;
-	// новый элемент становится последним элементом списка
-	// если он не первый добавленный
+	
 	if (Head != NULL) {
 		Tail->Next = temp;
 		Tail = temp;
 	}
-	// новый элемент становится единственным
-	// если он первый добавленный
+
 	else {
 		Head = Tail = temp;
 	}
@@ -90,157 +93,32 @@ void List<T>::Add(T data)
 template <class T>
 void List<T>::Del()
 {
-	// запоминаем адрес головного элемента
 	Element<T>* temp = Head;
-	// перебрасываем голову на следующий элемент
 	Head = Head->Next;
-	// удаляем бывший головной элемент
 	delete temp;
 }
 template <class T>
 void List<T>::DelAll()
 {
-	// Пока еще есть элементы
 	while (Head != 0)
-		// Удаляем элементы по одному
 		Del();
 }
 template <class T>
 void List<T>::Print()
 {
-	// запоминаем адрес головного элемента
 	Element<T>* temp = Head;
-	// Пока еще есть элементы
 	while (temp != 0)
 	{
-		// Выводим данные
 		cout << temp->data << " ";
-		// Переходим на следующий элемент
 		temp = temp->Next;
 	}
 	cout << "\n\n";
 }
 
-//struct Element
-//{
-//	// Данные
-//	char data;
-//	// Адрес следующего элемента списка
-//	Element* Next;
-//};
-//
-//// Односвязный список
-//class List
-//{
-//	// Адрес головного элемента списка
-//	Element* Head;
-//	// Адрес головного элемента списка
-//	Element* Tail;
-//	// Количество элементов списка
-//	int Count;
-//
-//public:
-//	// Конструктор
-//	List();
-//	// Деструктор
-//	~List();
-//
-//	// Добавление элемента в список
-//	// (Новый элемент становится последним)
-//	void Add(char data);
-//
-//	// Удаление элемента списка
-//	// (Удаляется головной элемент)
-//	void Del();
-//	// Удаление всего списка
-//	void DelAll();
-//
-//	// Распечатка содержимого списка
-//	// (Распечатка начинается с головного элемента)
-//	void Print();
-//
-//	// Получение количества элементов, находящихся в списке
-//	int GetCount();
-//};
-//
-//List::List()
-//{
-//	// Изначально список пуст
-//	Head = Tail = NULL;
-//	Count = 0;
-//}
-//
-//List::~List()
-//{
-//	// Вызов функции удаления
-//	DelAll();
-//}
-//
-//int List::GetCount()
-//{
-//	// Возвращаем количество элементов
-//	return Count;
-//}
-//
-//void List::Add(char data)
-//{
-//	// создание нового элемента
-//	Element* temp = new Element;
-//
-//	// заполнение данными
-//	temp->data = data;
-//	// следующий элемент отсутствует
-//	temp->Next = NULL;
-//	// новый элемент становится последним элементом списка
-//	// если он не первый добавленный
-//	if (Head != NULL) {
-//		Tail->Next = temp;
-//		Tail = temp;
-//	}
-//	// новый элемент становится единственным
-//	// если он первый добавленный
-//	else {
-//		Head = Tail = temp;
-//	}
-//}
-//void List::Del()
-//{
-//	// запоминаем адрес головного элемента
-//	Element* temp = Head;
-//	// перебрасываем голову на следующий элемент
-//	Head = Head->Next;
-//	// удаляем бывший головной элемент
-//	delete temp;
-//}
-//
-//void List::DelAll()
-//{
-//	// Пока еще есть элементы
-//	while (Head != 0)
-//		// Удаляем элементы по одному
-//		Del();
-//}
-//
-//void List::Print()
-//{
-//	// запоминаем адрес головного элемента
-//	Element* temp = Head;
-//	// Пока еще есть элементы
-//	while (temp != 0)
-//	{
-//		// Выводим данные
-//		cout << temp->data << " ";
-//		// Переходим на следующий элемент
-//		temp = temp->Next;
-//	}
-//	cout << "\n\n";
-//}
-
-// Тестовый пример
 void main()
 {
 	srand(unsigned(time(0)));
-	// Создаем объект класса List
+	
 	List<int> lst;
 
 	//// Тестовая строка
@@ -259,6 +137,8 @@ void main()
 	lst.Del();
 	lst.Del();
 	//Распечатываем содержимое списка
+	lst.Print();
+	lst.AddByPosition(9, 0);
 	lst.Print();
 }
 
